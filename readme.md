@@ -85,7 +85,7 @@ final class Home
 
 	public function render(): void
 	{
-		$this->latte->render(__DIR__ . '/templates/Home.latte', [
+		$this->latte->render(__DIR__ . '/templates/home.latte', [
 			'message' => $this->getFlashMessage(),
 		]);
 	}
@@ -131,7 +131,7 @@ $translator = new Translator(__DIR__ . '/locale', $lang);
 $latte->addExtension(new \Latte\Essential\TranslatorExtension($translator));
 ```
 
-Translations are then available in templates as `{_'Hello'}`, `{_'Hello %s', $name}` or `{$text|translate}`;
+Translations are then available in templates as `{='Hello'|translate}`, `{='Hello %s'|translate: $name}` or `{$text|translate}`;
 a message without a translation is shown as it is. Every language needs its file (`locale/en.php` may return
 `[]`), otherwise the translator throws an exception. It also works as the translator of Nette Forms.
 
